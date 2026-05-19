@@ -125,7 +125,14 @@ def run_scheduler() -> None:
     """Main loop — checks for jobs to ping every CHECK_INTERVAL_SECONDS."""
     logger.info("CleanOps satisfaction scheduler started.")
 
-    creds  = Credentials.from_service_account_file(CREDS_FILE, scopes=SCOPES)
+    creds_json = os.getenv("GOOGLE_CREDENTIALS")
+    if creds_json:
+        import json
+        creds_info = json.loads(creds_json)
+        creds = Credentials.from_service_account_info(creds_info, scopes=SCOPES)
+    else:
+        creds = Credentials.from_service_account_file(CREDS_FILE, scopes=SCOPES)
+        
     client = gspread.authorize(creds)
     sheet  = client.open_by_key(SHEET_ID)
 
