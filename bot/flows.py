@@ -34,12 +34,12 @@ logger = logging.getLogger(__name__)
 # ── Greeting text ─────────────────────────────────────────────────────────────
 
 WELCOME_NEW = (
-    "Hello! This number is not registered in the CleanOps system.\n\n"
+    "Hello! This number is not registered in the Fieldr system.\n\n"
     "Please contact your supervisor to get added. Thank you!"
 )
 
 HELP_TEXT = (
-    "*CleanOps Commands*\n\n"
+    "*Fieldr Commands*\n\n"
     "CLOCKIN — Start your shift and share your location\n"
     "CLOCKOUT — End your shift\n"
     "JOB — Get your job checklist\n"
@@ -135,7 +135,7 @@ def _send_menu(phone: str, name: str) -> None:
     send_reply_buttons(
         to=phone,
         body=(
-            f"Welcome to CleanOps, {name}!\n\n"
+            f"Welcome to Fieldr, {name}!\n\n"
             "What would you like to do?"
         ),
         buttons=[

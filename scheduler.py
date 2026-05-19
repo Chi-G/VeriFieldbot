@@ -123,7 +123,7 @@ def send_satisfaction_ping(job: dict) -> None:
 
 def run_scheduler() -> None:
     """Main loop — checks for jobs to ping every CHECK_INTERVAL_SECONDS."""
-    logger.info("CleanOps satisfaction scheduler started.")
+    logger.info("Fieldr satisfaction scheduler started.")
 
     creds_json = os.getenv("GOOGLE_CREDENTIALS")
     if creds_json:
