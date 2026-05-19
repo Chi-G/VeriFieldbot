@@ -135,7 +135,7 @@ def _send_menu(phone: str, name: str) -> None:
     send_reply_buttons(
         to=phone,
         body=(
-            f"Welcome to Fieldr, \n\n"
+            "Welcome to Fieldr!\n\n"
             "What would you like to do?"
         ),
         buttons=[
@@ -247,13 +247,7 @@ def _complete_job(phone: str, name: str) -> None:
 
 
 def _handle_photo(phone: str, name: str, state: str) -> None:
-    """Acknowledge a photo submission if within an active job."""
-    if state != "awaiting_job_complete":
-        send_text(phone,
-                  f"Hi {name}, you cannot submit photos right now.\n\n"
-                  "Please start a job first by replying *JOB*.")
-        return
-
+    """Acknowledge a photo submission (works from any state as per briefing)."""
     send_text(phone,
               f"Photo received, {name}. Thank you!\n\n"
-              "Send more if needed, or reply *DONE* to complete the job.")
+              "Your supervisor can now review it.")
