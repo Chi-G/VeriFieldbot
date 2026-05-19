@@ -247,7 +247,17 @@ def _complete_job(phone: str, name: str) -> None:
 
 
 def _handle_photo(phone: str, name: str, state: str) -> None:
-    """Acknowledge a photo submission (works from any state as per briefing)."""
-    send_text(phone,
-              f"Photo received, {name}. Thank you!\n\n"
-              "Your supervisor can now review it.")
+    """
+    Validation: Rejects photos sent outside of an active job.
+    """
+    if state == "awaiting_job_complete":
+        # In the future, this is where the Google Cloud Vision API 
+        # call will be integrated to analyze the image content.
+        send_text(phone, f"Thank you, {name}. Photo received and logged for your current job.")
+    else:
+        # Reject the photo and guide the user
+        send_text(
+            phone, 
+            "I cannot accept photos right now. Please type *JOB* to start an assigned "
+            "task before sending proof-of-work photos."
+        )
