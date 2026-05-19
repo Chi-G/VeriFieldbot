@@ -135,7 +135,7 @@ def _send_menu(phone: str, name: str) -> None:
     send_reply_buttons(
         to=phone,
         body=(
-            f"Welcome to Fieldr, {name}!\n\n"
+            f"Welcome to Fieldr, \n\n"
             "What would you like to do?"
         ),
         buttons=[
